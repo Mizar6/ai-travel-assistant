@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/version-v2.1.0-green">
   <img src="https://img.shields.io/badge/Docker-Build-blue?logo=docker">
   <img src="https://img.shields.io/badge/python-3.10+-blue.svg">
-  <img src="https://img.shields.io/badge/react-19-brightgreen.svg">
+  <img src="https://img.shields.io/badge/vue-3.x-brightgreen.svg">
   <img src="https://img.shields.io/badge/FastAPI-0.100+-teal.svg">
 </p>
 
@@ -57,7 +57,7 @@
 
 ## 系统架构
 
-本项目采用标准的前后端分离架构，分为前端 React 交互层、后端 FastAPI 服务层和 LLM/Agents 的智能推理层。
+本项目采用标准的前后端分离架构，分为前端 Vue 交互层、后端 FastAPI 服务层和 LLM/Agents 的智能推理层。
 
 ```mermaid
 sequenceDiagram
@@ -245,11 +245,11 @@ API 启动后，您可以访问 `http://localhost:8001/docs` 查看互动文档�
 # 进入前端主目录
 cd frontend
 
-# 使用 pnpm 安装依赖
-pnpm install
+# 使用 npm 安装依赖
+npm install
 
 # 启动 Vite 开发服务器（Vite 会把 /api 代理到 127.0.0.1:8001）
-pnpm dev
+npm run dev
 ```
 
 
@@ -271,12 +271,11 @@ TripStar/
 │   │   └── models/                # Pydantic 类型定义 (schemas.py)
 │   └── .env                       # 本地开发环境变量载体（Docker 部署时不打进镜像）
 │
-├── frontend/                      # React 19 + Vite + Tailwind + shadcn/ui 前端
+├── frontend/                      # Vue 3 + Vite 前端
 │   ├── src/
-│   │   ├── pages/                 # 智能规划 / 行程详情 / 行程历史 / 旅行灵感
-│   │   ├── components/            # 布局、页头、行程摘要和 shadcn/ui 组件
-│   │   ├── lib/                   # API 请求与 localStorage 持久化
-│   │   └── types.ts               # 行程与对话类型定义
+│   │   ├── views/                 # 智能规划 / 结果详情 / 行程历史 / 旅行灵感
+│   │   ├── components/            # 独立复用的 UI 组件
+│   │   └── services/              # API 请求、历史记录与运行时配置
 │   ├── index.html
 │   └── package.json
 │
